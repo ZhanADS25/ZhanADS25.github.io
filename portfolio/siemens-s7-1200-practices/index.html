@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siemens S7-1200 Practical Works: LAD, FBD, CEM and HMI | Baltabay Zhan</title>
+<meta name="description" content="A series of PLC programs for the CPU 1214C with a KTP700 operator panel: block structure, a traffic light, tank level control and a cause-effect matrix for baggage sorting, all tested in PLCSIM.">
+<meta name="author" content="Baltabay Zhan">
+<meta property="og:title" content="Siemens S7-1200 Practical Works: LAD, FBD, CEM and HMI | Baltabay Zhan">
+<meta property="og:description" content="A series of PLC programs for the CPU 1214C with a KTP700 operator panel: block structure, a traffic light, tank level control and a cause-effect matrix for baggage sorting, all tested in PLCSIM.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E6EBEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F4F7F6' stroke='%231A2326' stroke-width='5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%231A2326'%3EBZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="in">
+  <a class="brand" href="../../">Baltabay Zhan</a>
+  <nav class="nav" aria-label="Main"><a href="../../">About</a><a href="../../portfolio/" aria-current="page">Portfolio</a><a href="../../cv/">CV</a><button class="view-toggle" id="viewToggle" aria-pressed="false">Blueprint view</button></nav>
+</div></header>
+<div class="page">
+<aside class="profile" aria-label="Profile"><div class="frame">
+  <div class="photo"><img src="../../images/profile.jpg" alt="Portrait of Baltabay Zhan"></div>
+  <div class="who"><h2>Baltabay Zhan</h2><p class="tag">Robotics &amp; Mechatronics student</p></div>
+  <div>
+  <dl>
+    <dt>University</dt><dd>KBTU, School of IT &amp; Engineering</dd>
+    <dt>Program</dt><dd>Robotics and Mechatronics</dd>
+    <dt>Location</dt><dd>Almaty, Kazakhstan</dd>
+  </dl>
+  <ul><li><a href="mailto:z_baltabay@kbtu.kz">Email <span>z_baltabay@kbtu.kz</span></a></li><li><a href="https://github.com/ZhanADS25" target="_blank" rel="noopener">GitHub <span>github.com/ZhanADS25</span></a></li></ul>
+  </div>
+</div></aside>
+<main id="main">
+<p class="crumbs"><a href="../../portfolio/">Portfolio</a> / Siemens S7-1200 practical works with HMI</p>
+<h1>Siemens S7-1200 Practical Works: LAD, FBD, CEM and HMI</h1>
+<p class="lead">A series of PLC programs for the CPU 1214C with a KTP700 operator panel: block structure, a traffic light, tank level control and a cause-effect matrix for baggage sorting, all tested in PLCSIM.</p>
+<div class="tblock" aria-label="Project details">
+  <div><small>Field</small>Automation</div><div><small>Year</small>2026</div>
+  <div><small>Team</small>Individual</div><div><small>Status</small>Ongoing course</div></div>
+<figure class="hero-img"><img src="../../images/plc/tank-level-hmi.jpg" alt="Practical work 9: tank level control on the KTP700 HMI, with auto/manual mode, fill/drain and alarms."><figcaption>Practical work 9: tank level control on the KTP700 HMI, with auto/manual mode, fill/drain and alarms.</figcaption></figure>
+<section><h2 class="sec">Overview</h2><p>Practical works for the course Automated Control Systems Based on SIMATIC S7-1200. For each one I write the program in TIA Portal (V19 at university, V20 on my laptop), test it in S7-PLCSIM with the HMI runtime simulator, document every step in a report and defend it in class.</p><p>Equipment in every work: CPU 1214C DC/DC/DC, KTP700 Basic PN operator panel, S7-PLCSIM and the HMI simulator.</p></section>
+<section><h2 class="sec">Selected works</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Work</th><th>Topic</th><th>What the program does</th></tr></thead><tbody><tr><td>No. 7</td><td>Program blocks OB, FB, FC, DB</td><td>Modular start/stop control of a conveyor with an HMI status screen</td></tr><tr><td>No. 8</td><td>FBD language</td><td>Traffic light with night mode, adjustable times and a pedestrian request</td></tr><tr><td>No. 9</td><td>FBD, analog signals</td><td>Tank filling, mixing and pumping: NORM_X / SCALE_X scaling, hysteresis, dry-run and overflow alarms</td></tr><tr><td>No. 10</td><td>CEM (cause-effect matrix)</td><td>Routing baggage and parcels by destination and weight, with an overweight alarm</td></tr><tr><td>SIS 1</td><td>Control logic design</td><td>Logic of the color-sorting conveyor as 23 LAD networks, with fault handling</td></tr></tbody></table></div></section>
+<section><h2 class="sec">Gallery</h2><div class="gallery"><figure><img src="../../images/plc/traffic-light-hmi.jpg" alt="Work 8: traffic light on the HMI" loading="lazy"><figcaption>Work 8: traffic light on the HMI</figcaption></figure><figure><img src="../../images/plc/cem-baggage-matrix.jpg" alt="Work 10: cause-effect matrix, active cells in green" loading="lazy"><figcaption>Work 10: cause-effect matrix, active cells in green</figcaption></figure><figure><img src="../../images/plc/cem-baggage-hmi.jpg" alt="Work 10: baggage sorting HMI screen" loading="lazy"><figcaption>Work 10: baggage sorting HMI screen</figcaption></figure></div></section>
+<section><h2 class="sec">Tools</h2><ul class="tags"><li>Siemens S7-1200</li><li>TIA Portal</li><li>KTP700 HMI</li><li>S7-PLCSIM</li><li>LAD</li><li>FBD</li><li>CEM</li></ul><div class="actions"><a class="btn ghost" href="../../portfolio/plc-color-sorting/">SIS 2: full color-sorting program on S7-1200</a></div></section>
+<nav class="pager" aria-label="More projects"><a href="../../portfolio/kuka-gripper-drawings/"><small>Previous</small>SIS 2: KUKA KR 10 R1100 gripper and drawing set</a><a class="next" href="../../portfolio/cad-coursework/"><small>Next</small>CAD coursework in Fusion 360: drone, reverse engineering, drawings</a></nav>
+</main>
+</div>
+<footer class="site">
+  <span>© 2026 Baltabay Zhan · <a href="https://github.com/ZhanADS25">GitHub</a></span>
+  <span>Last updated December 2026. Hand-built with HTML, CSS and JavaScript.</span>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

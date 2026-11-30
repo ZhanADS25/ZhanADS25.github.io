@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Conveyor Color Sorting on SIMATIC S7-1200 | Baltabay Zhan</title>
+<meta name="description" content="A modular S7-1200 program in LAD, FBD and SCL: an 8-state sorting sequence, timers, counters and a safety layer for E-stop, overload, jams and overfilling. All ten test scenarios passed in S7-PLCSIM.">
+<meta name="author" content="Baltabay Zhan">
+<meta property="og:title" content="Automated Conveyor Color Sorting on SIMATIC S7-1200 | Baltabay Zhan">
+<meta property="og:description" content="A modular S7-1200 program in LAD, FBD and SCL: an 8-state sorting sequence, timers, counters and a safety layer for E-stop, overload, jams and overfilling. All ten test scenarios passed in S7-PLCSIM.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E6EBEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F4F7F6' stroke='%231A2326' stroke-width='5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%231A2326'%3EBZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="in">
+  <a class="brand" href="../../">Baltabay Zhan</a>
+  <nav class="nav" aria-label="Main"><a href="../../">About</a><a href="../../portfolio/" aria-current="page">Portfolio</a><a href="../../cv/">CV</a><button class="view-toggle" id="viewToggle" aria-pressed="false">Blueprint view</button></nav>
+</div></header>
+<div class="page">
+<aside class="profile" aria-label="Profile"><div class="frame">
+  <div class="photo"><img src="../../images/profile.jpg" alt="Portrait of Baltabay Zhan"></div>
+  <div class="who"><h2>Baltabay Zhan</h2><p class="tag">Robotics &amp; Mechatronics student</p></div>
+  <div>
+  <dl>
+    <dt>University</dt><dd>KBTU, School of IT &amp; Engineering</dd>
+    <dt>Program</dt><dd>Robotics and Mechatronics</dd>
+    <dt>Location</dt><dd>Almaty, Kazakhstan</dd>
+  </dl>
+  <ul><li><a href="mailto:z_baltabay@kbtu.kz">Email <span>z_baltabay@kbtu.kz</span></a></li><li><a href="https://github.com/ZhanADS25" target="_blank" rel="noopener">GitHub <span>github.com/ZhanADS25</span></a></li></ul>
+  </div>
+</div></aside>
+<main id="main">
+<p class="crumbs"><a href="../../portfolio/">Portfolio</a> / SIS 2: color sorting conveyor on Siemens S7-1200</p>
+<h1>Automated Conveyor Color Sorting on SIMATIC S7-1200</h1>
+<p class="lead">A modular S7-1200 program in LAD, FBD and SCL: an 8-state sorting sequence, timers, counters and a safety layer for E-stop, overload, jams and overfilling. All ten test scenarios passed in S7-PLCSIM.</p>
+<div class="tblock" aria-label="Project details">
+  <div><small>Field</small>Automation</div><div><small>Year</small>2026</div>
+  <div><small>Team</small>Individual</div><div><small>Status</small>Completed, 10/10 tests passed</div></div>
+<figure class="hero-img"><img src="../../images/plc/sis2-project-tree.jpg" alt="TIA Portal V20 project: all program blocks compiled with 0 errors and 0 warnings."><figcaption>TIA Portal V20 project: all program blocks compiled with 0 errors and 0 warnings.</figcaption></figure>
+<section><h2 class="sec">Overview</h2><p>Independent work (SIS 2) for the course Automated Control Systems Based on SIMATIC S7-1200. The task was to choose a technological process, write its control program using different languages and block types, add a safety program and test everything in S7-PLCSIM. I chose a color sorting conveyor: green objects go to the left box, red pass straight into the center box, blue go to the right box, and an object of unknown color is not diverted.</p><p>The controller is a CPU 1214C DC/DC/DC. The color sensor gives the hue as an analog value (0–27648 for 0–360°); the PLC turns it into a color code and stores it, because the object leaves the sensor before it reaches the sorting arm. Stop, E-stop and the motor thermal relay are wired as normally closed contacts, so a broken wire stops the system the same way as pressing the button.</p></section>
+<section><h2 class="sec">Program structure: each language where it fits best</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Block</th><th>Language</th><th>Role</th></tr></thead><tbody><tr><td>Main [OB1]</td><td>LAD</td><td>Calls safety, sequence and outputs in a fixed order</td></tr><tr><td>FC_Safety</td><td>LAD</td><td>Reset permission, fault latching, Start/Stop with self-holding</td></tr><tr><td>FC_Color_Classify</td><td>SCL</td><td>Raw analog value → hue angle → color code</td></tr><tr><td>FB_Sort_Sequence</td><td>SCL</td><td>8-state sequence, 4 TON timers, 4 CTU counters, process faults</td></tr><tr><td>FC_Outputs</td><td>FBD</td><td>Output interlocks: motor, left/right push, home, lamps, flashing alarm</td></tr><tr><td>DB_Params / DB_Process</td><td>Global DB</td><td>Parameters (times, hue ranges, box capacity) and shared process data</td></tr></tbody></table></div></section>
+<section><h2 class="sec">Sorting sequence (CASE state machine)</h2><ol class="steps"><li><div><b>Idle / ready</b><span>Conveyor runs; a new object is accepted only on a rising edge of the object sensor with the arm at home.</span></div></li><li><div><b>Detect</b><span>The previous color is cleared.</span></div></li><li><div><b>Classify</b><span>The color must stay stable for the confirmation time before it is stored.</span></div></li><li><div><b>Transport</b><span>The conveyor carries the object to the arm; a timer detects a jam.</span></div></li><li><div><b>Decide</b><span>The stored color chooses the action: green or blue are pushed, red or unknown pass.</span></div></li><li><div><b>Sort</b><span>Conveyor stops; the arm pushes left (green) or right (blue) for the push time.</span></div></li><li><div><b>Return</b><span>The arm is commanded home; the home sensor must confirm it in time.</span></div></li><li><div><b>Complete</b><span>Counters update, memory is cleared, the next object may enter.</span></div></li></ol></section>
+<section><h2 class="sec">Tests in S7-PLCSIM</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Start</td><td>Automatic mode, conveyor runs, ready lamp on</td></tr><tr><td>Green / blue object</td><td>Conveyor stops, arm pushes left / right, returns home, conveyor restarts</td></tr><tr><td>Red / unknown object</td><td>No push, conveyor keeps running; counters Left 1, Center 2, Right 1, Total 4</td></tr><tr><td>Transport timeout</td><td>Jam fault latched, conveyor stopped</td></tr><tr><td>Arm return timeout</td><td>Return fault, all outputs off</td></tr><tr><td>Emergency stop</td><td>All outputs off, alarm on, reset blocked while E-stop is active</td></tr><tr><td>Motor overload</td><td>Fault latched, conveyor stopped</td></tr><tr><td>Box overfilling</td><td>Box-full fault at 5 objects; acknowledge, reset and start restore operation</td></tr></tbody></table></div><p class="muted small" style="margin-top:10px">All ten scenarios gave the expected results. After any fault the system needs Reset and a new Start.</p></section>
+<section><h2 class="sec">Code</h2><p class="muted small">FC_Color_Classify (SCL). Source on GitHub: <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/blob/main/projects/plc-color-sorting/SIS2_ColorSorting.scl">SIS2_ColorSorting.scl</a>, <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/blob/main/projects/plc-color-sorting/PLC_Tags.xlsx">PLC_Tags.xlsx</a></p>
+<pre class="code"><code><span class="c">// 1. Invalid analog value (wire break / overrange) -&gt; Unknown</span>
+IF (#Raw_Value &lt; 0) OR (#Raw_Value &gt; 27648) THEN
+    #FC_Color_Classify := 0;
+    RETURN;
+END_IF;
+
+<span class="c">// 2. Scale raw value 0..27648 to hue angle 0..360 deg</span>
+#Hue := INT_TO_REAL(#Raw_Value) * 360.0 / 27648.0;
+
+<span class="c">// 3. Classify by hue ranges stored in DB_Params (gaps between ranges = Unknown)</span>
+IF (#Hue &lt; &quot;DB_Params&quot;.Red_Low_Max) OR (#Hue &gt;= &quot;DB_Params&quot;.Red_High_Min) THEN
+    #FC_Color_Classify := 1;   <span class="c">// Red</span>
+ELSIF (#Hue &gt;= &quot;DB_Params&quot;.Green_Min) AND (#Hue &lt;= &quot;DB_Params&quot;.Green_Max) THEN
+    #FC_Color_Classify := 2;   <span class="c">// Green</span>
+ELSIF (#Hue &gt;= &quot;DB_Params&quot;.Blue_Min) AND (#Hue &lt;= &quot;DB_Params&quot;.Blue_Max) THEN
+    #FC_Color_Classify := 3;   <span class="c">// Blue</span>
+ELSE
+    #FC_Color_Classify := 0;   <span class="c">// Unknown</span>
+END_IF;</code></pre></section>
+<section><h2 class="sec">Gallery</h2><div class="gallery"><figure><img src="../../images/plc/sis2-safety-lad.jpg" alt="FC_Safety in LAD: reset permission and latching of five fault sources" loading="lazy"><figcaption>FC_Safety in LAD: reset permission and latching of five fault sources</figcaption></figure><figure><img src="../../images/plc/sis2-sequence-scl.jpg" alt="FB_Sort_Sequence in SCL: the CASE state machine" loading="lazy"><figcaption>FB_Sort_Sequence in SCL: the CASE state machine</figcaption></figure><figure><img src="../../images/plc/sis2-plcsim-green.jpg" alt="PLCSIM test: a green object at the arm, Sorter_Left = TRUE" loading="lazy"><figcaption>PLCSIM test: a green object at the arm, Sorter_Left = TRUE</figcaption></figure></div></section>
+<section><h2 class="sec">Tools</h2><ul class="tags"><li>Siemens S7-1200</li><li>TIA Portal V20</li><li>S7-PLCSIM</li><li>LAD</li><li>FBD</li><li>SCL</li></ul><div class="actions"><a class="btn" href="../../files/reports/Siemens_S7-1200_Color_Sorting_SIS2.pdf">Full report (PDF, 16 pages)</a><a class="btn ghost" href="../../portfolio/color-sorting-conveyor/">The physical conveyor this program is written for</a></div></section>
+<nav class="pager" aria-label="More projects"><a href="../../portfolio/color-sorting-conveyor/"><small>Previous</small>Smart color-sorting conveyor</a><a class="next" href="../../portfolio/face-recognition-object-detection/"><small>Next</small>Object detection (YOLO) and face recognition (SFace)</a></nav>
+</main>
+</div>
+<footer class="site">
+  <span>© 2026 Baltabay Zhan · <a href="https://github.com/ZhanADS25">GitHub</a></span>
+  <span>Last updated December 2026. Hand-built with HTML, CSS and JavaScript.</span>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

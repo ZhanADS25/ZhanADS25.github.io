@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baltabay Zhan | Robotics &amp; Mechatronics</title>
+<meta name="description" content="Portfolio of Baltabay Zhan, robotics and mechatronics student at KBTU: robots, PLC automation, CAD and computer vision.">
+<meta name="author" content="Baltabay Zhan">
+<meta property="og:title" content="Baltabay Zhan | Robotics &amp; Mechatronics">
+<meta property="og:description" content="Portfolio of Baltabay Zhan, robotics and mechatronics student at KBTU: robots, PLC automation, CAD and computer vision.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E6EBEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F4F7F6' stroke='%231A2326' stroke-width='5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%231A2326'%3EBZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="in">
+  <a class="brand" href="./">Baltabay Zhan</a>
+  <nav class="nav" aria-label="Main"><a href="./" aria-current="page">About</a><a href="portfolio/">Portfolio</a><a href="cv/">CV</a><button class="view-toggle" id="viewToggle" aria-pressed="false">Blueprint view</button></nav>
+</div></header>
+<div class="page">
+<aside class="profile" aria-label="Profile"><div class="frame">
+  <div class="photo"><img src="images/profile.jpg" alt="Portrait of Baltabay Zhan"></div>
+  <div class="who"><h2>Baltabay Zhan</h2><p class="tag">Robotics &amp; Mechatronics student</p></div>
+  <div>
+  <dl>
+    <dt>University</dt><dd>KBTU, School of IT &amp; Engineering</dd>
+    <dt>Program</dt><dd>Robotics and Mechatronics</dd>
+    <dt>Location</dt><dd>Almaty, Kazakhstan</dd>
+  </dl>
+  <ul><li><a href="mailto:z_baltabay@kbtu.kz">Email <span>z_baltabay@kbtu.kz</span></a></li><li><a href="https://github.com/ZhanADS25" target="_blank" rel="noopener">GitHub <span>github.com/ZhanADS25</span></a></li></ul>
+  </div>
+</div></aside>
+<main id="main">
+  <section>
+    <h1>Hi, I’m Zhan</h1>
+    <p class="lead">I’m a robotics and mechatronics student at Kazakh-British Technical University in Almaty. I like taking a machine through the whole path: modelling it in Fusion 360, printing and assembling the parts, wiring the electronics and writing the code that makes it move.</p>
+    <p>Here you’ll find the robots I have built, my industrial automation and computer vision projects, and the code behind them.</p>
+    <div class="actions"><a class="btn" href="portfolio/">See all projects</a><a class="btn ghost" href="cv/">View CV</a></div>
+  </section>
+
+  <section aria-labelledby="h-int">
+    <h2 class="sec" id="h-int">What I work on</h2>
+    <div class="interests"><div><h3>Mobile robots</h3><p>Sensor-driven behaviour on microcontrollers: read the sensors, decide, drive the motors.</p></div><div><h3>Industrial automation</h3><p>PLC programs for the Siemens S7-1200 with HMI, safety logic and testing in PLCSIM.</p></div><div><h3>Mechanical design</h3><p>Fusion 360 assemblies and standard drawings, then 3D-printed parts.</p></div><div><h3>Robot perception</h3><p>Computer vision with OpenCV, YOLO and face recognition.</p></div></div>
+  </section>
+
+  <section aria-labelledby="h-hl">
+    <h2 class="sec" id="h-hl">What I have done so far</h2>
+    <ul class="clean"><li>Built <a href="portfolio/firefighting-robot/">TRIGGER 444</a>, an autonomous ESP32 robot that finds an open flame, drives up to it and extinguishes it. I designed it in Fusion 360, assembled it and wrote the firmware.</li><li>Wrote a <a href="portfolio/plc-color-sorting/">Siemens S7-1200 program</a> in LAD, FBD and SCL for a color-sorting conveyor, with a full safety layer; all ten PLCSIM tests passed.</li><li>Building the <a href="portfolio/color-sorting-conveyor/">real color-sorting conveyor</a> with my team; the 3D-printed frame is assembled.</li><li>Made a <a href="portfolio/face-recognition-object-detection/">real-time vision system</a> that recognises our team by face (SFace) and detects custom objects (YOLO-World) on a laptop CPU.</li><li>Fitted a gripper to a <a href="portfolio/kuka-gripper-drawings/">KUKA KR 10 R1100</a> and documented it in a full set of standard drawings.</li></ul>
+  </section>
+
+  <section aria-labelledby="h-now">
+    <h2 class="sec" id="h-now">Currently building</h2>
+    <p>A color-sorting conveyor with my team. Below is how it will sort, as a live top view; the numbers in the boxes count the cubes sorted since you opened the page.</p>
+    <figure class="sheetfig"><div class="frame"><svg id="conveyor" viewBox="0 0 820 345" role="img" aria-labelledby="convTitle convDesc">
+  <title id="convTitle">Animated top view of the color-sorting conveyor</title>
+  <desc id="convDesc">Cubes ride the belt past a color sensor. Servo flap 1 pushes green cubes into the left box, servo flap 2 pushes blue cubes into the right box, and red cubes ride off the end into the center box.</desc>
+  <rect x="70" y="140" width="640" height="80" class="svg-ink" stroke-width="2"/>
+  <g id="beltMarks" class="svg-ink" stroke-width="1" opacity=".35"></g>
+  <circle cx="70" cy="180" r="4" class="svg-ink"/><circle cx="710" cy="180" r="4" class="svg-ink"/>
+  <line x1="50" y1="180" x2="805" y2="180" class="svg-ink" stroke-width=".8" stroke-dasharray="18 4 3 4" opacity=".5"/>
+  <path d="M90 128 h60 m-8 -5 l8 5 l-8 5" class="svg-ink" stroke-width="1.5"/>
+  <text x="90" y="118" class="svg-text">feed</text>
+  <rect x="215" y="112" width="40" height="22" class="svg-ink" stroke-width="1.8"/>
+  <circle id="sensorLed" cx="235" cy="123" r="5" stroke="var(--ink)" stroke-width="1.2" fill="var(--sheet)"/>
+  <line x1="235" y1="134" x2="235" y2="220" class="svg-dim" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="200" y="102" class="svg-label">Color sensor</text>
+  <rect x="398" y="26" width="96" height="74" class="svg-ink" stroke-width="2"/>
+  <text x="398" y="18" class="svg-label">Left box</text>
+  <text id="cntG" x="446" y="92" text-anchor="middle" class="svg-text">0</text>
+  <rect x="578" y="252" width="96" height="74" class="svg-ink" stroke-width="2"/>
+  <text x="578" y="342" class="svg-label">Right box</text>
+  <text id="cntB" x="626" y="270" text-anchor="middle" class="svg-text">0</text>
+  <rect x="722" y="136" width="80" height="88" class="svg-ink" stroke-width="2"/>
+  <text x="722" y="128" class="svg-label">Center box</text>
+  <text id="cntR" x="762" y="216" text-anchor="middle" class="svg-text">0</text>
+  <g id="cubes"></g>
+  <line id="flap1" x1="330" y1="220" x2="430" y2="220" stroke="var(--hazard)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="330" cy="220" r="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
+  <text x="300" y="246" class="svg-text">servo 1</text>
+  <line id="flap2" x1="510" y1="140" x2="610" y2="140" stroke="var(--hazard)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="510" cy="140" r="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
+  <text x="480" y="128" class="svg-text">servo 2</text>
+  <g class="svg-dim" stroke-width="1">
+    <line x1="70" y1="296" x2="560" y2="296"/>
+    <line x1="70" y1="226" x2="70" y2="304"/>
+    <path d="M70 296 l9 -3 v6z" fill="var(--dim)"/>
+  </g>
+  <text x="84" y="290" fill="var(--dim)" font-family="Archivo, sans-serif" font-size="12">belt driven by a DC gear motor</text>
+</svg>
+      <figcaption>Green is pushed left by servo 1, blue right by servo 2, red rides to the end. <a href="portfolio/color-sorting-conveyor/">Read about the project</a></figcaption></div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-sel">
+    <h2 class="sec" id="h-sel">Selected projects</h2>
+    <ul class="plist"><li class="pitem" data-field="Hardware">
+  <a class="thumb" href="portfolio/firefighting-robot/" tabindex="-1" aria-hidden="true"><span><img src="images/fire-robot/cover.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="portfolio/firefighting-robot/">TRIGGER 444: autonomous firefighting robot</a></h3>
+    <p>An ESP32 robot that finds an open flame with three IR sensors, drives up to it and puts it out with a water pump. I built about 90 % of it myself: the Fusion 360 model, the hardware and the firmware.</p>
+    <div class="meta"><span><b>Hardware</b></span><span>2026</span><span>Pair project with Aimurat Aididar</span></div>
+    <ul class="tags"><li>ESP32</li><li>Arduino C++</li><li>Fusion 360</li><li>L298N</li><li>KY-026</li></ul>
+  </div>
+</li><li class="pitem" data-field="Hardware">
+  <a class="thumb" href="portfolio/color-sorting-conveyor/" tabindex="-1" aria-hidden="true"><span><img src="images/conveyor/model-iso.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="portfolio/color-sorting-conveyor/">Smart color-sorting conveyor</a> <span class="badge">In progress</span></h3>
+    <p>A Raspberry Pi conveyor that reads the color of each object and sends it to one of three boxes. Team hardware project: the 3D-printed frame is assembled, electronics are next.</p>
+    <div class="meta"><span><b>Hardware</b></span><span>2026</span><span>Team project</span></div>
+    <ul class="tags"><li>Raspberry Pi</li><li>Fusion 360</li><li>3D printing</li><li>DC gear motor</li><li>Servo motors</li></ul>
+  </div>
+</li><li class="pitem" data-field="Automation">
+  <a class="thumb" href="portfolio/plc-color-sorting/" tabindex="-1" aria-hidden="true"><span><img src="images/plc/sis2-safety-lad.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="portfolio/plc-color-sorting/">SIS 2: color sorting conveyor on Siemens S7-1200</a></h3>
+    <p>A modular S7-1200 program in LAD, FBD and SCL: an 8-state sorting sequence, timers, counters and a safety layer for E-stop, overload, jams and overfilling. All ten test scenarios passed in S7-PLCSIM.</p>
+    <div class="meta"><span><b>Automation</b></span><span>2026</span><span>Individual</span></div>
+    <ul class="tags"><li>Siemens S7-1200</li><li>TIA Portal V20</li><li>S7-PLCSIM</li><li>LAD</li><li>FBD</li></ul>
+  </div>
+</li><li class="pitem" data-field="Computer vision">
+  <a class="thumb" href="portfolio/face-recognition-object-detection/" tabindex="-1" aria-hidden="true"><span><img src="images/vision/demo-phone-cup.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="portfolio/face-recognition-object-detection/">Object detection (YOLO) and face recognition (SFace)</a></h3>
+    <p>Live webcam system in Python and OpenCV: YOLOv8 and YOLO-World find objects, including custom ones like a notebook, while YuNet and SFace recognise each member of our team by name. Runs fully offline on a laptop CPU.</p>
+    <div class="meta"><span><b>Computer vision</b></span><span>2026</span><span>Team of four</span></div>
+    <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>YOLO-World</li><li>SFace</li></ul>
+  </div>
+</li></ul>
+    <p class="actions"><a class="btn ghost" href="portfolio/">All 8 projects</a></p>
+  </section>
+
+  <section aria-labelledby="h-edu">
+    <h2 class="sec" id="h-edu">Education</h2>
+    <p><b>BSc in Robotics and Mechatronics</b>, Kazakh-British Technical University, School of IT &amp; Engineering<br><span class="muted">Almaty, Kazakhstan, 2024 – present</span></p>
+  </section>
+</main>
+</div>
+<footer class="site">
+  <span>© 2026 Baltabay Zhan · <a href="https://github.com/ZhanADS25">GitHub</a></span>
+  <span>Last updated December 2026. Hand-built with HTML, CSS and JavaScript.</span>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

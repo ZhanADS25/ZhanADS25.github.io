@@ -1,0 +1,262 @@
+// =====================================================================
+// SIS2 - Automated Conveyor Color Sorting System using SIMATIC S7-1200
+// Student: Baltabay Zhan                                   Version 3
+// Import: Project tree -> PLC_1 -> External source files ->
+//         Add new external file -> select this file ->
+//         right-click the file -> Generate blocks from source
+// Creates: DB_Params, DB_Process, FC_Color_Classify (SCL),
+//          FB_Sort_Sequence (SCL: sequence, 4 TON timers, 4 CTU counters,
+//          latched process faults)
+// =====================================================================
+
+DATA_BLOCK "DB_Params"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT
+      Color_Confirm_Time : Time := T#100MS;   // stable colour reading required before storing
+      Transport_Timeout : Time := T#5S;       // max time colour sensor -> sort position (jam)
+      Push_Time : Time := T#1S;               // duration of one push (left / right)
+      Return_Timeout : Time := T#3S;          // max time for the arm to reach home
+      Box_Capacity : Int := 5;                // objects per box before "box full" (overfill protection)
+      Red_Low_Max : Real := 30.0;             // hue < 30 deg   -> Red
+      Red_High_Min : Real := 330.0;           // hue >= 330 deg -> Red
+      Green_Min : Real := 90.0;               // 90..150 deg    -> Green
+      Green_Max : Real := 150.0;
+      Blue_Min : Real := 210.0;               // 210..270 deg   -> Blue
+      Blue_Max : Real := 270.0;
+   END_STRUCT;
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_Process"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT
+      Auto_On : Bool;          // automatic mode active (written by FC_Safety, LAD)
+      Fault_Active : Bool;     // summary fault, latched (written by FC_Safety, LAD)
+      Reset_OK : Bool;         // reset allowed and pressed (written by FC_Safety, LAD)
+      Flt_Transport : Bool;    // jam: object did not reach the arm in time (latched)
+      Flt_Return : Bool;       // arm did not return home in time (latched)
+      Flt_BoxFull : Bool;      // a box reached its capacity (latched)
+      Box_Full : Bool;         // live: any box counter reached Box_Capacity
+      Color_Code : Int;        // live classification: 0=Unknown 1=Red 2=Green 3=Blue
+      Stored_Color : Int;      // colour of the current object
+      Done_Color : Int;        // colour of the last completed object
+      State : Int;             // 1..8 sequence state
+      Cycle_Done : Bool;       // one-scan pulse at the end of a cycle
+      Conveyor_Req : Bool;     // requests used by FC_Outputs (FBD)
+      Left_Req : Bool;
+      Right_Req : Bool;
+      Home_Cmd : Bool;
+      Cnt_Left : Int;          // green, left box
+      Cnt_Center : Int;        // red + unknown, center box
+      Cnt_Right : Int;         // blue, right box
+      Cnt_Total : Int;         // all completed objects
+   END_STRUCT;
+
+BEGIN
+
+END_DATA_BLOCK
+
+FUNCTION "FC_Color_Classify" : Int
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Raw_Value : Int;   // colour sensor analog value: hue 0..360 deg = 0..27648
+   END_VAR
+
+   VAR_TEMP
+      Hue : Real;
+   END_VAR
+
+BEGIN
+	// 1. Invalid analog value (wire break / overrange) -> Unknown
+	IF (#Raw_Value < 0) OR (#Raw_Value > 27648) THEN
+	    #FC_Color_Classify := 0;
+	    RETURN;
+	END_IF;
+
+	// 2. Scale raw value 0..27648 to hue angle 0..360 deg
+	#Hue := INT_TO_REAL(#Raw_Value) * 360.0 / 27648.0;
+
+	// 3. Classify by hue ranges stored in DB_Params (gaps between ranges = Unknown)
+	IF (#Hue < "DB_Params".Red_Low_Max) OR (#Hue >= "DB_Params".Red_High_Min) THEN
+	    #FC_Color_Classify := 1;   // Red
+	ELSIF (#Hue >= "DB_Params".Green_Min) AND (#Hue <= "DB_Params".Green_Max) THEN
+	    #FC_Color_Classify := 2;   // Green
+	ELSIF (#Hue >= "DB_Params".Blue_Min) AND (#Hue <= "DB_Params".Blue_Max) THEN
+	    #FC_Color_Classify := 3;   // Blue
+	ELSE
+	    #FC_Color_Classify := 0;   // Unknown
+	END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_Sort_Sequence"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Object_Sensor : Bool;    // object in the inspection zone
+      SortPos_Sensor : Bool;   // object has reached the arm
+      Home_Sensor : Bool;      // arm is physically at home
+      Color_Raw : Int;         // colour sensor raw value (IW64)
+      Box_Empty_Ack : Bool;    // operator confirms the boxes were emptied
+   END_VAR
+
+   VAR
+      State : Int := 1;        // sequence state 1..8
+      Stored_Color : Int;      // colour of the current object
+      Done_Color : Int;        // colour of the completed object
+      Last_Color : Int;        // colour in the previous scan (stability check)
+      Cycle_Done : Bool;       // one-scan pulse at the end of a cycle
+      R_Obj : R_TRIG;          // positive edge of the object sensor
+      tConfirm : TON_TIME;     // colour confirmation
+      tTransport : TON_TIME;   // transport timeout (jam)
+      tPush : TON_TIME;        // push interval
+      tReturn : TON_TIME;      // return-home timeout
+      cLeft : CTU_INT;         // objects in the left box (green)
+      cCenter : CTU_INT;       // objects in the center box (red + unknown)
+      cRight : CTU_INT;        // objects in the right box (blue)
+      cTotal : CTU_INT;        // all completed objects
+   END_VAR
+
+   VAR_TEMP
+      Color : Int;             // live colour code of this scan
+   END_VAR
+
+BEGIN
+	// ---------------------------------------------------------------
+	// 1. Inputs: edge detection and colour classification (FC call)
+	// ---------------------------------------------------------------
+	#R_Obj(CLK := #Object_Sensor);          // one object = one cycle
+	#Color := "FC_Color_Classify"(Raw_Value := #Color_Raw);
+	#Cycle_Done := FALSE;                    // pulse lasts one scan only
+
+	// ---------------------------------------------------------------
+	// 2. Fault priority: a fault or Stop aborts the current cycle
+	// ---------------------------------------------------------------
+	IF "DB_Process".Fault_Active OR NOT "DB_Process".Auto_On THEN
+	    #State := 1;
+	    #Stored_Color := 0;
+	END_IF;
+
+	// ---------------------------------------------------------------
+	// 3. Timers: called every scan, each one runs only in its own state
+	// ---------------------------------------------------------------
+	#tConfirm(IN := (#State = 3) AND (#Color = #Last_Color),
+	          PT := "DB_Params".Color_Confirm_Time);
+	#Last_Color := #Color;
+	#tTransport(IN := (#State = 4), PT := "DB_Params".Transport_Timeout);
+	#tPush(IN := (#State = 6), PT := "DB_Params".Push_Time);
+	#tReturn(IN := (#State = 7), PT := "DB_Params".Return_Timeout);
+
+	// ---------------------------------------------------------------
+	// 4. Sequence: 8 states, same as in the process description
+	// ---------------------------------------------------------------
+	CASE #State OF
+	    1:  // IDLE / READY: arm must be home before a new object is accepted
+	        IF "DB_Process".Auto_On AND NOT "DB_Process".Fault_Active
+	           AND #Home_Sensor AND #R_Obj.Q THEN
+	            #State := 2;
+	        END_IF;
+
+	    2:  // DETECT: new object registered, old colour cleared
+	        #Stored_Color := 0;
+	        #State := 3;
+
+	    3:  // CLASSIFY: colour must be stable for Color_Confirm_Time
+	        IF #tConfirm.Q THEN
+	            #Stored_Color := #Color;
+	            #State := 4;
+	        ELSIF #SortPos_Sensor THEN      // arrived before a stable reading
+	            #Stored_Color := 0;          // -> treated as Unknown
+	            #State := 5;
+	        END_IF;
+
+	    4:  // TRANSPORT: wait for the position sensor (timeout = jam)
+	        IF #SortPos_Sensor THEN
+	            #State := 5;
+	        END_IF;
+
+	    5:  // DECIDE: action is taken from the STORED colour
+	        IF (#Stored_Color = 2) OR (#Stored_Color = 3) THEN
+	            #State := 6;                 // green / blue -> push
+	        ELSE
+	            #State := 8;                 // red / unknown -> straight through
+	        END_IF;
+
+	    6:  // SORT: conveyor stopped, push for Push_Time
+	        IF #tPush.Q THEN
+	            #State := 7;
+	        END_IF;
+
+	    7:  // RETURN: wait for the home sensor (timeout = fault)
+	        IF #Home_Sensor THEN
+	            #State := 8;
+	        END_IF;
+
+	    8:  // COMPLETE: report colour for the counters, clear memory
+	        #Done_Color := #Stored_Color;
+	        #Cycle_Done := TRUE;
+	        #Stored_Color := 0;
+	        #State := 1;
+
+	    ELSE
+	        #State := 1;
+	END_CASE;
+
+	// ---------------------------------------------------------------
+	// 5. Counters (CTU): one count per completed object
+	// ---------------------------------------------------------------
+	#cLeft(CU := #Cycle_Done AND (#Done_Color = 2),
+	       R := #Box_Empty_Ack,
+	       PV := "DB_Params".Box_Capacity);
+	#cCenter(CU := #Cycle_Done AND ((#Done_Color = 1) OR (#Done_Color = 0)),
+	         R := #Box_Empty_Ack,
+	         PV := "DB_Params".Box_Capacity);
+	#cRight(CU := #Cycle_Done AND (#Done_Color = 3),
+	        R := #Box_Empty_Ack,
+	        PV := "DB_Params".Box_Capacity);
+	#cTotal(CU := #Cycle_Done, R := FALSE, PV := 32767);
+
+	// ---------------------------------------------------------------
+	// 6. Process faults: latched until a permitted Reset (Reset_OK)
+	// ---------------------------------------------------------------
+	"DB_Process".Box_Full := (#cLeft.CV >= "DB_Params".Box_Capacity)
+	                         OR (#cCenter.CV >= "DB_Params".Box_Capacity)
+	                         OR (#cRight.CV >= "DB_Params".Box_Capacity);
+	IF #tTransport.Q THEN
+	    "DB_Process".Flt_Transport := TRUE;
+	END_IF;
+	IF #tReturn.Q THEN
+	    "DB_Process".Flt_Return := TRUE;
+	END_IF;
+	IF "DB_Process".Box_Full THEN
+	    "DB_Process".Flt_BoxFull := TRUE;
+	END_IF;
+	IF "DB_Process".Reset_OK THEN
+	    "DB_Process".Flt_Transport := FALSE;
+	    "DB_Process".Flt_Return := FALSE;
+	    "DB_Process".Flt_BoxFull := FALSE;
+	END_IF;
+
+	// ---------------------------------------------------------------
+	// 7. Results to DB_Process (used by FC_Outputs and for monitoring)
+	// ---------------------------------------------------------------
+	"DB_Process".Color_Code := #Color;
+	"DB_Process".State := #State;
+	"DB_Process".Stored_Color := #Stored_Color;
+	"DB_Process".Done_Color := #Done_Color;
+	"DB_Process".Cycle_Done := #Cycle_Done;
+	"DB_Process".Conveyor_Req := (#State <> 6) AND (#State <> 7);
+	"DB_Process".Left_Req := (#State = 6) AND (#Stored_Color = 2);
+	"DB_Process".Right_Req := (#State = 6) AND (#Stored_Color = 3);
+	"DB_Process".Home_Cmd := (#State = 7) OR ((#State = 1) AND NOT #Home_Sensor);
+	"DB_Process".Cnt_Left := #cLeft.CV;
+	"DB_Process".Cnt_Center := #cCenter.CV;
+	"DB_Process".Cnt_Right := #cRight.CV;
+	"DB_Process".Cnt_Total := #cTotal.CV;
+END_FUNCTION_BLOCK

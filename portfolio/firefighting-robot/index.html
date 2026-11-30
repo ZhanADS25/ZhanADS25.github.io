@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIGGER 444: Autonomous Firefighting Robot | Baltabay Zhan</title>
+<meta name="description" content="An ESP32 robot that finds an open flame with three IR sensors, drives up to it and puts it out with a water pump. I built about 90 % of it myself: the Fusion 360 model, the hardware and the firmware.">
+<meta name="author" content="Baltabay Zhan">
+<meta property="og:title" content="TRIGGER 444: Autonomous Firefighting Robot | Baltabay Zhan">
+<meta property="og:description" content="An ESP32 robot that finds an open flame with three IR sensors, drives up to it and puts it out with a water pump. I built about 90 % of it myself: the Fusion 360 model, the hardware and the firmware.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E6EBEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F4F7F6' stroke='%231A2326' stroke-width='5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%231A2326'%3EBZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="in">
+  <a class="brand" href="../../">Baltabay Zhan</a>
+  <nav class="nav" aria-label="Main"><a href="../../">About</a><a href="../../portfolio/" aria-current="page">Portfolio</a><a href="../../cv/">CV</a><button class="view-toggle" id="viewToggle" aria-pressed="false">Blueprint view</button></nav>
+</div></header>
+<div class="page">
+<aside class="profile" aria-label="Profile"><div class="frame">
+  <div class="photo"><img src="../../images/profile.jpg" alt="Portrait of Baltabay Zhan"></div>
+  <div class="who"><h2>Baltabay Zhan</h2><p class="tag">Robotics &amp; Mechatronics student</p></div>
+  <div>
+  <dl>
+    <dt>University</dt><dd>KBTU, School of IT &amp; Engineering</dd>
+    <dt>Program</dt><dd>Robotics and Mechatronics</dd>
+    <dt>Location</dt><dd>Almaty, Kazakhstan</dd>
+  </dl>
+  <ul><li><a href="mailto:z_baltabay@kbtu.kz">Email <span>z_baltabay@kbtu.kz</span></a></li><li><a href="https://github.com/ZhanADS25" target="_blank" rel="noopener">GitHub <span>github.com/ZhanADS25</span></a></li></ul>
+  </div>
+</div></aside>
+<main id="main">
+<p class="crumbs"><a href="../../portfolio/">Portfolio</a> / TRIGGER 444: autonomous firefighting robot</p>
+<h1>TRIGGER 444: Autonomous Firefighting Robot</h1>
+<p class="lead">An ESP32 robot that finds an open flame with three IR sensors, drives up to it and puts it out with a water pump. I built about 90 % of it myself: the Fusion 360 model, the hardware and the firmware.</p>
+<div class="tblock" aria-label="Project details">
+  <div><small>Field</small>Hardware</div><div><small>Year</small>2026</div>
+  <div><small>Team</small>Pair project with Aimurat Aididar</div><div><small>Status</small>Built and tested</div></div>
+<figure class="hero-img"><img src="../../images/fire-robot/cover.jpg" alt="The finished robot: clear acrylic chassis, four geared motors on mecanum wheels, water tank with pump and a nozzle arm."><figcaption>The finished robot: clear acrylic chassis, four geared motors on mecanum wheels, water tank with pump and a nozzle arm.</figcaption></figure>
+<section><h2 class="sec">Overview</h2><p>An autonomous mobile robot for finding and extinguishing small open flames in a controlled indoor environment. Three KY-026 infrared flame sensors, mounted left, center and right, tell the robot which way the fire is; an HC-SR04 ultrasonic sensor measures how far away it is.</p><p>When a side sensor sees the flame, the robot rotates toward it. Once the flame is straight ahead it drives forward, and at 25 cm it stops. The ESP32 then closes a relay that runs the water pump, while an LED and a buzzer signal that extinguishing is active. When the flame is gone, every actuator switches off and the robot returns to standby.</p><p>Before building it I modelled the whole robot in Fusion 360, with the chassis plates, motors, wheels, ESP32, relay, battery holder, pump and nozzle, and assembled the real robot from that model.</p></section>
+<section><h2 class="sec">Decision table</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Flame sensors</th><th>Distance</th><th>Robot does</th></tr></thead><tbody><tr><td>None</td><td>any</td><td>Stops, pump off</td></tr><tr><td>Left</td><td>any</td><td>Turns left</td></tr><tr><td>Right</td><td>any</td><td>Turns right</td></tr><tr><td>Center</td><td>over 25 cm</td><td>Drives forward</td></tr><tr class="hot"><td>Center</td><td>25 cm or less</td><td>Stops; pump, LED and buzzer on</td></tr></tbody></table></div></section>
+<section><h2 class="sec">How it works</h2><ol class="steps"><li><div><b>Detect</b><span>Three flame sensors report whether there is fire on the left, in the center or on the right.</span></div></li><li><div><b>Orient</b><span>If only a side sensor fires, the robot rotates toward that side until the flame is centered.</span></div></li><li><div><b>Approach</b><span>With the flame centered it drives forward while the HC-SR04 measures distance every loop.</span></div></li><li><div><b>Stop</b><span>At 25 cm or less all motors stop, which separates navigation from extinguishing.</span></div></li><li><div><b>Extinguish</b><span>The relay switches the water pump on; the LED and buzzer turn on with it.</span></div></li><li><div><b>Reset</b><span>When no flame is detected, the pump and signals switch off and the robot waits for the next flame.</span></div></li></ol></section>
+<section><h2 class="sec">What I did</h2><ul class="clean"><li>Designed the complete robot in Fusion 360, with every electronic part placed in the assembly</li><li>Assembled the four-motor chassis with an L298N dual H-bridge driver and mecanum wheels</li><li>Mounted and wired the three flame sensors, the ultrasonic rangefinder, the relay and the pump</li><li>Wrote the ESP32 firmware in Arduino C++ as a fixed priority chain from sensor readings to actions</li><li>Tested five scenarios: standby, approach, turning left and right, extinguishing and reset</li></ul></section>
+<section><h2 class="sec">Components</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Pos.</th><th>Part</th><th>Role</th></tr></thead><tbody><tr><td class="n">1</td><td>ESP32-WROOM-32U</td><td>Main controller with external antenna; reads the sensors and drives all outputs</td></tr><tr><td class="n">2</td><td>L298N dual H-bridge</td><td>Drives two motor pairs with PWM</td></tr><tr><td class="n">3</td><td>4 × mini gear DC motor, mecanum wheels</td><td>Locomotion</td></tr><tr><td class="n">4</td><td>3 × KY-026 IR flame sensor</td><td>Flame direction: left, center, right</td></tr><tr><td class="n">5</td><td>HC-SR04 ultrasonic sensor</td><td>Distance to the flame</td></tr><tr><td class="n">6</td><td>Relay module + water pump</td><td>Extinguishing; the relay isolates the pump from the logic circuit</td></tr><tr><td class="n">7</td><td>LED and buzzer</td><td>Visual and audible alarm while extinguishing</td></tr><tr><td class="n">8</td><td>2 × 18650 Li-ion in a holder</td><td>Power supply</td></tr></tbody></table></div></section>
+<section><h2 class="sec">Pin map</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Peripheral</th><th>ESP32 GPIO</th></tr></thead><tbody><tr><td>L298N IN1 / IN2 / IN3 / IN4</td><td>26 / 27 / 14 / 12</td></tr><tr><td>Flame sensor left / center / right</td><td>5 / 17 / 16</td></tr><tr><td>HC-SR04 TRIG / ECHO</td><td>19 / 18</td></tr><tr><td>Relay (pump)</td><td>4</td></tr><tr><td>LED / buzzer</td><td>21 / 22</td></tr></tbody></table></div></section>
+<section><h2 class="sec">Code</h2><p class="muted small">Decision core of loop(), runs every 50 ms. Source on GitHub: <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/blob/main/projects/fire-robot/fire_robot.ino">fire_robot.ino</a></p>
+<pre class="code"><code>bool fireL = digitalRead(FLAME_LEFT)   == HIGH;
+bool fireC = digitalRead(FLAME_CENTER) == HIGH;
+bool fireR = digitalRead(FLAME_RIGHT)  == HIGH;
+long dist  = getDistance();
+
+if (!fireL &amp;&amp; !fireC &amp;&amp; !fireR)          { stopMotors(); pumpOff(); }  <span class="c">// standby</span>
+else if (fireC &amp;&amp; dist &lt;= STOP_DISTANCE) { stopMotors(); pumpOn();  }  <span class="c">// extinguish</span>
+else if (fireC) { pumpOff(); moveForward(); }  <span class="c">// approach</span>
+else if (fireL) { pumpOff(); turnLeft();    }  <span class="c">// align left</span>
+else if (fireR) { pumpOff(); turnRight();   }  <span class="c">// align right</span></code></pre></section>
+<section><h2 class="sec">Gallery</h2><div class="gallery"><figure><img src="../../images/fire-robot/model-iso.jpg" alt="My Fusion 360 model of the robot" loading="lazy"><figcaption>My Fusion 360 model of the robot</figcaption></figure><figure><img src="../../images/fire-robot/robot-test.jpg" alt="Test run on the lab bench" loading="lazy"><figcaption>Test run on the lab bench</figcaption></figure><figure><img src="../../images/fire-robot/architecture.png" alt="Hardware architecture: sensors feed the ESP32, which drives the motors, the pump relay and the alarm" loading="lazy"><figcaption>Hardware architecture: sensors feed the ESP32, which drives the motors, the pump relay and the alarm</figcaption></figure><figure><img src="../../images/fire-robot/robot-hand.jpg" alt="The finished robot" loading="lazy"><figcaption>The finished robot</figcaption></figure></div></section>
+<section><h2 class="sec">Next steps</h2><p>Planned upgrades: sensor calibration for different lighting, a servo to aim the nozzle, obstacle avoidance independent of the flame, and Wi-Fi/BLE telemetry.</p></section>
+<section><h2 class="sec">Tools</h2><ul class="tags"><li>ESP32</li><li>Arduino C++</li><li>Fusion 360</li><li>L298N</li><li>KY-026</li><li>HC-SR04</li><li>Relay + pump</li></ul></section>
+<nav class="pager" aria-label="More projects"><span></span><a class="next" href="../../portfolio/color-sorting-conveyor/"><small>Next</small>Smart color-sorting conveyor</a></nav>
+</main>
+</div>
+<footer class="site">
+  <span>© 2026 Baltabay Zhan · <a href="https://github.com/ZhanADS25">GitHub</a></span>
+  <span>Last updated December 2026. Hand-built with HTML, CSS and JavaScript.</span>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

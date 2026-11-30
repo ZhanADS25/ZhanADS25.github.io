@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Object Detection and Face Recognition with a Laptop Webcam | Baltabay Zhan</title>
+<meta name="description" content="Live webcam system in Python and OpenCV: YOLOv8 and YOLO-World find objects, including custom ones like a notebook, while YuNet and SFace recognise each member of our team by name. Runs fully offline on a laptop CPU.">
+<meta name="author" content="Baltabay Zhan">
+<meta property="og:title" content="Real-Time Object Detection and Face Recognition with a Laptop Webcam | Baltabay Zhan">
+<meta property="og:description" content="Live webcam system in Python and OpenCV: YOLOv8 and YOLO-World find objects, including custom ones like a notebook, while YuNet and SFace recognise each member of our team by name. Runs fully offline on a laptop CPU.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E6EBEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F4F7F6' stroke='%231A2326' stroke-width='5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%231A2326'%3EBZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="in">
+  <a class="brand" href="../../">Baltabay Zhan</a>
+  <nav class="nav" aria-label="Main"><a href="../../">About</a><a href="../../portfolio/" aria-current="page">Portfolio</a><a href="../../cv/">CV</a><button class="view-toggle" id="viewToggle" aria-pressed="false">Blueprint view</button></nav>
+</div></header>
+<div class="page">
+<aside class="profile" aria-label="Profile"><div class="frame">
+  <div class="photo"><img src="../../images/profile.jpg" alt="Portrait of Baltabay Zhan"></div>
+  <div class="who"><h2>Baltabay Zhan</h2><p class="tag">Robotics &amp; Mechatronics student</p></div>
+  <div>
+  <dl>
+    <dt>University</dt><dd>KBTU, School of IT &amp; Engineering</dd>
+    <dt>Program</dt><dd>Robotics and Mechatronics</dd>
+    <dt>Location</dt><dd>Almaty, Kazakhstan</dd>
+  </dl>
+  <ul><li><a href="mailto:z_baltabay@kbtu.kz">Email <span>z_baltabay@kbtu.kz</span></a></li><li><a href="https://github.com/ZhanADS25" target="_blank" rel="noopener">GitHub <span>github.com/ZhanADS25</span></a></li></ul>
+  </div>
+</div></aside>
+<main id="main">
+<p class="crumbs"><a href="../../portfolio/">Portfolio</a> / Object detection (YOLO) and face recognition (SFace)</p>
+<h1>Real-Time Object Detection and Face Recognition with a Laptop Webcam</h1>
+<p class="lead">Live webcam system in Python and OpenCV: YOLOv8 and YOLO-World find objects, including custom ones like a notebook, while YuNet and SFace recognise each member of our team by name. Runs fully offline on a laptop CPU.</p>
+<div class="tblock" aria-label="Project details">
+  <div><small>Field</small>Computer vision</div><div><small>Year</small>2026</div>
+  <div><small>Team</small>Team of four</div><div><small>Status</small>Completed and defended</div></div>
+<figure class="hero-img"><img src="../../images/vision/demo-phone-cup.jpg" alt="Live result: my face recognised as Zhan (0.84), plus a cell phone (0.83) and a cup (0.27)."><figcaption>Live result: my face recognised as Zhan (0.84), plus a cell phone (0.83) and a cup (0.27).</figcaption></figure>
+<section><h2 class="sec">Overview</h2><p>The goal was a program that detects objects in the laptop webcam stream in real time, labels them, and recognises team members by their faces. Every frame goes through two models, and both results are drawn together.</p><p>Object detection: the pre-trained YOLOv8n knows the 80 COCO classes but has no “notebook” or “pen”. Instead of labelling hundreds of photos, the project uses YOLO-World, an open-vocabulary detector: the wanted classes are written as plain English words in classes.txt, encoded with the CLIP text model and saved as a custom model that then works offline.</p><p>Face recognition: YuNet finds each face and five landmarks; SFace aligns the face and turns it into a 128-number vector. The vector is compared with the stored faces by cosine similarity; the best match above 0.40 gives the name, otherwise Unknown. If a recognised face is inside a person box, the label becomes the name, for example “Zhan (person 0.86)”.</p></section>
+<figure class="hero-img"><img src="../../images/vision/pipeline.png" alt="Each frame goes through the object detector and the face pipeline, then both results are drawn." loading="lazy"><figcaption>Each frame goes through the object detector and the face pipeline, then both results are drawn.</figcaption></figure>
+<section><h2 class="sec">Results of the live tests</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Test</th><th>Model</th><th>Detected</th><th>FPS</th></tr></thead><tbody><tr><td>One person</td><td>YOLOv8n</td><td>person 0.81</td><td>15.6</td></tr><tr><td>Me with a phone and a mug</td><td>YOLO-World + faces</td><td>Zhan 0.84, cell phone 0.83, cup 0.27</td><td>6.2</td></tr><tr><td>Me with a notebook</td><td>YOLO-World + faces</td><td>Zhan 0.85, notebook labelled as book 0.27</td><td>5.6</td></tr><tr><td>Bottle and mug</td><td>YOLO-World</td><td>bottle 0.73, cup 0.36</td><td>7.2</td></tr></tbody></table></div><p class="muted small" style="margin-top:10px">Faces were stable at 0.82–0.85, far above the 0.40 threshold. YOLO-World plus face recognition runs at 5–8 FPS on the CPU, against about 15 FPS for plain YOLOv8n.</p></section>
+<section><h2 class="sec">How it was built</h2><ul class="clean"><li>Set up Python 3.12, a virtual environment, OpenCV 4.10 and Ultralytics on Windows</li><li>Solved a camera that OpenCV could not open: camera.py tries the DirectShow, Media Foundation and Auto backends in turn</li><li>Built a custom 13-class YOLO-World model from a text list, with no manual labelling</li><li>Enrolled four people into the face database from live webcam frames and short phone videos</li><li>Tested on real objects and documented results, limitations and possible improvements</li></ul></section>
+<section><h2 class="sec">Code</h2><p class="muted small">Face matching in src/faces.py. Source on GitHub: <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/blob/main/projects/object-detection/src/detect_webcam.py">detect_webcam.py</a>, <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/blob/main/projects/object-detection/src/faces.py">faces.py</a>, <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/blob/main/projects/object-detection/src/make_world_model.py">make_world_model.py</a>, <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/tree/main/projects/object-detection">whole project folder</a></p>
+<pre class="code"><code>self.detector   = cv2.FaceDetectorYN.create(str(YUNET), &quot;&quot;, (320, 320), 0.8, 0.3, 5000)
+self.recognizer = cv2.FaceRecognizerSF.create(str(SFACE), &quot;&quot;)
+
+def embed(self, frame, face):
+    aligned = self.recognizer.alignCrop(frame, face)
+    feat = self.recognizer.feature(aligned).astype(np.float32).ravel()
+    return feat / (np.linalg.norm(feat) + 1e-9), aligned
+
+def identify(self, emb):
+    sims = self.embs @ emb                  # cosine similarity with every stored face
+    i = int(np.argmax(sims))
+    best = float(sims[i])
+    return (self.names[i], best) if best &gt;= COSINE_THRESHOLD else (&quot;Unknown&quot;, best)</code></pre></section>
+<section><h2 class="sec">Limitations</h2><p>Known limitations: no liveness check (a photo on a phone screen is recognised as the person), thin objects like a pen get low confidence, and the CPU limits speed. Next steps would be a CUDA build of PyTorch and a custom-trained YOLOv8 for the weak classes.</p></section>
+<section><h2 class="sec">Gallery</h2><div class="gallery"><figure><img src="../../images/vision/demo-notebook.jpg" alt="Face 0.85 and a notebook, which YOLO-World labels as book" loading="lazy"><figcaption>Face 0.85 and a notebook, which YOLO-World labels as book</figcaption></figure><figure><img src="../../images/vision/demo-bottle-cup.jpg" alt="Bottle 0.73 and cup 0.36" loading="lazy"><figcaption>Bottle 0.73 and cup 0.36</figcaption></figure></div></section>
+<section><h2 class="sec">Tools</h2><ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>YOLO-World</li><li>SFace</li><li>YuNet</li></ul></section>
+<nav class="pager" aria-label="More projects"><a href="../../portfolio/plc-color-sorting/"><small>Previous</small>SIS 2: color sorting conveyor on Siemens S7-1200</a><a class="next" href="../../portfolio/kuka-gripper-drawings/"><small>Next</small>SIS 2: KUKA KR 10 R1100 gripper and drawing set</a></nav>
+</main>
+</div>
+<footer class="site">
+  <span>© 2026 Baltabay Zhan · <a href="https://github.com/ZhanADS25">GitHub</a></span>
+  <span>Last updated December 2026. Hand-built with HTML, CSS and JavaScript.</span>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

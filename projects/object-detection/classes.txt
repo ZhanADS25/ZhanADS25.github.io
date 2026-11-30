@@ -1,0 +1,16 @@
+# Классы для YOLO-World (по одному на строку, по-английски).
+# После изменения запусти make_world_model.bat
+person
+notebook
+pen
+book
+cell phone
+bottle
+cup
+laptop
+glasses
+backpack
+keyboard
+computer mouse
+scissors
+glasses case

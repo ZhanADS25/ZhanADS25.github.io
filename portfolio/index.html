@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Baltabay Zhan</title>
+<meta name="description" content="Robotics, automation, CAD and computer vision projects by Baltabay Zhan.">
+<meta name="author" content="Baltabay Zhan">
+<meta property="og:title" content="Portfolio | Baltabay Zhan">
+<meta property="og:description" content="Robotics, automation, CAD and computer vision projects by Baltabay Zhan.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E6EBEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F4F7F6' stroke='%231A2326' stroke-width='5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%231A2326'%3EBZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="in">
+  <a class="brand" href="../">Baltabay Zhan</a>
+  <nav class="nav" aria-label="Main"><a href="../">About</a><a href="../portfolio/" aria-current="page">Portfolio</a><a href="../cv/">CV</a><button class="view-toggle" id="viewToggle" aria-pressed="false">Blueprint view</button></nav>
+</div></header>
+<div class="page">
+<aside class="profile" aria-label="Profile"><div class="frame">
+  <div class="photo"><img src="../images/profile.jpg" alt="Portrait of Baltabay Zhan"></div>
+  <div class="who"><h2>Baltabay Zhan</h2><p class="tag">Robotics &amp; Mechatronics student</p></div>
+  <div>
+  <dl>
+    <dt>University</dt><dd>KBTU, School of IT &amp; Engineering</dd>
+    <dt>Program</dt><dd>Robotics and Mechatronics</dd>
+    <dt>Location</dt><dd>Almaty, Kazakhstan</dd>
+  </dl>
+  <ul><li><a href="mailto:z_baltabay@kbtu.kz">Email <span>z_baltabay@kbtu.kz</span></a></li><li><a href="https://github.com/ZhanADS25" target="_blank" rel="noopener">GitHub <span>github.com/ZhanADS25</span></a></li></ul>
+  </div>
+</div></aside>
+<main id="main">
+  <section>
+    <h1>Portfolio</h1>
+    <p class="lead">Robots I have built, and the automation, CAD and vision work from my studies. Each project has its own page with how it works, what I did and the code.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by field"><button data-f="All" aria-pressed="true">All</button><button data-f="Hardware" aria-pressed="false">Hardware</button><button data-f="Automation" aria-pressed="false">Automation</button><button data-f="Computer vision" aria-pressed="false">Computer vision</button><button data-f="CAD" aria-pressed="false">CAD</button></div>
+    <ul class="plist"><li class="pitem" data-field="Hardware">
+  <a class="thumb" href="../portfolio/firefighting-robot/" tabindex="-1" aria-hidden="true"><span><img src="../images/fire-robot/cover.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/firefighting-robot/">TRIGGER 444: autonomous firefighting robot</a></h3>
+    <p>An ESP32 robot that finds an open flame with three IR sensors, drives up to it and puts it out with a water pump. I built about 90 % of it myself: the Fusion 360 model, the hardware and the firmware.</p>
+    <div class="meta"><span><b>Hardware</b></span><span>2026</span><span>Pair project with Aimurat Aididar</span></div>
+    <ul class="tags"><li>ESP32</li><li>Arduino C++</li><li>Fusion 360</li><li>L298N</li><li>KY-026</li></ul>
+  </div>
+</li><li class="pitem" data-field="Hardware">
+  <a class="thumb" href="../portfolio/color-sorting-conveyor/" tabindex="-1" aria-hidden="true"><span><img src="../images/conveyor/model-iso.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/color-sorting-conveyor/">Smart color-sorting conveyor</a> <span class="badge">In progress</span></h3>
+    <p>A Raspberry Pi conveyor that reads the color of each object and sends it to one of three boxes. Team hardware project: the 3D-printed frame is assembled, electronics are next.</p>
+    <div class="meta"><span><b>Hardware</b></span><span>2026</span><span>Team project</span></div>
+    <ul class="tags"><li>Raspberry Pi</li><li>Fusion 360</li><li>3D printing</li><li>DC gear motor</li><li>Servo motors</li></ul>
+  </div>
+</li><li class="pitem" data-field="Automation">
+  <a class="thumb" href="../portfolio/plc-color-sorting/" tabindex="-1" aria-hidden="true"><span><img src="../images/plc/sis2-safety-lad.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/plc-color-sorting/">SIS 2: color sorting conveyor on Siemens S7-1200</a></h3>
+    <p>A modular S7-1200 program in LAD, FBD and SCL: an 8-state sorting sequence, timers, counters and a safety layer for E-stop, overload, jams and overfilling. All ten test scenarios passed in S7-PLCSIM.</p>
+    <div class="meta"><span><b>Automation</b></span><span>2026</span><span>Individual</span></div>
+    <ul class="tags"><li>Siemens S7-1200</li><li>TIA Portal V20</li><li>S7-PLCSIM</li><li>LAD</li><li>FBD</li></ul>
+  </div>
+</li><li class="pitem" data-field="Computer vision">
+  <a class="thumb" href="../portfolio/face-recognition-object-detection/" tabindex="-1" aria-hidden="true"><span><img src="../images/vision/demo-phone-cup.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/face-recognition-object-detection/">Object detection (YOLO) and face recognition (SFace)</a></h3>
+    <p>Live webcam system in Python and OpenCV: YOLOv8 and YOLO-World find objects, including custom ones like a notebook, while YuNet and SFace recognise each member of our team by name. Runs fully offline on a laptop CPU.</p>
+    <div class="meta"><span><b>Computer vision</b></span><span>2026</span><span>Team of four</span></div>
+    <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>YOLO-World</li><li>SFace</li></ul>
+  </div>
+</li><li class="pitem" data-field="CAD">
+  <a class="thumb" href="../portfolio/kuka-gripper-drawings/" tabindex="-1" aria-hidden="true"><span><img src="../images/kuka/gripper-model.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/kuka-gripper-drawings/">SIS 2: KUKA KR 10 R1100 gripper and drawing set</a></h3>
+    <p>A mechanical gripper fitted to an industrial six-axis KUKA arm in Fusion 360, documented as a standard drawing set with assembly, detail drawings and parts lists.</p>
+    <div class="meta"><span><b>CAD</b></span><span>2026</span><span>Individual</span></div>
+    <ul class="tags"><li>Fusion 360</li><li>Assemblies</li><li>Technical drawings</li><li>Parts lists</li></ul>
+  </div>
+</li><li class="pitem" data-field="Automation">
+  <a class="thumb" href="../portfolio/siemens-s7-1200-practices/" tabindex="-1" aria-hidden="true"><span><img src="../images/plc/traffic-light-hmi.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/siemens-s7-1200-practices/">Siemens S7-1200 practical works with HMI</a></h3>
+    <p>A series of PLC programs for the CPU 1214C with a KTP700 operator panel: block structure, a traffic light, tank level control and a cause-effect matrix for baggage sorting, all tested in PLCSIM.</p>
+    <div class="meta"><span><b>Automation</b></span><span>2026</span><span>Individual</span></div>
+    <ul class="tags"><li>Siemens S7-1200</li><li>TIA Portal</li><li>KTP700 HMI</li><li>S7-PLCSIM</li><li>LAD</li></ul>
+  </div>
+</li><li class="pitem" data-field="CAD">
+  <a class="thumb" href="../portfolio/cad-coursework/" tabindex="-1" aria-hidden="true"><span><img src="../images/cad/sis3-cylinder-block.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/cad-coursework/">CAD coursework in Fusion 360: drone, reverse engineering, drawings</a></h3>
+    <p>Fusion 360 work from the CAD course: a drone payload layout, reverse-engineered parts, an engine mechanism assembly drawing and a bearing housing drawing with tolerances.</p>
+    <div class="meta"><span><b>CAD</b></span><span>2026</span><span>Individual</span></div>
+    <ul class="tags"><li>Fusion 360</li><li>Assemblies</li><li>Reverse engineering</li><li>Drawings</li><li>Tolerances</li></ul>
+  </div>
+</li><li class="pitem" data-field="Hardware">
+  <a class="thumb" href="../portfolio/arduino-labs/" tabindex="-1" aria-hidden="true"><span><img src="../images/arduino/exp4-ultrasonic.jpg" alt="" loading="lazy"></span></a>
+  <div>
+    <h3><a href="../portfolio/arduino-labs/">Arduino experiments: Tinkercad and real circuits</a></h3>
+    <p>Ten Arduino experiments, each simulated in Tinkercad first and then built on a real board: LEDs, PWM, sensors, servos and an ultrasonic scanner.</p>
+    <div class="meta"><span><b>Hardware</b></span><span>2026</span><span>Team of three</span></div>
+    <ul class="tags"><li>Arduino Uno</li><li>Tinkercad</li><li>Arduino C++</li><li>Sensors</li><li>Servos</li></ul>
+  </div>
+</li></ul>
+  </section>
+</main>
+</div>
+<footer class="site">
+  <span>© 2026 Baltabay Zhan · <a href="https://github.com/ZhanADS25">GitHub</a></span>
+  <span>Last updated December 2026. Hand-built with HTML, CSS and JavaScript.</span>
+</footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
