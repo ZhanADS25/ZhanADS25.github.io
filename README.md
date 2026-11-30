@@ -25,6 +25,7 @@ I design robots in Fusion 360, build and wire them, and program them: ESP32 / Ar
 | [`projects/fire-robot/`](projects/fire-robot/) | ESP32 firmware of the TRIGGER 444 firefighting robot (Arduino C++) |
 | [`projects/plc-color-sorting/`](projects/plc-color-sorting/) | Siemens S7-1200 color sorting program (SCL source + PLC tag table) |
 | [`projects/object-detection/`](projects/object-detection/) | Webcam object detection (YOLOv8 / YOLO-World) and face recognition (YuNet + SFace), Python |
+| [`projects/arduino-labs/`](projects/arduino-labs/) | Ten Arduino Uno sketches: LEDs, PWM, sensors, servos |
 | [`files/reports/`](files/reports/) | Project reports and drawing sets (PDF) |
 
 ## Site structure
