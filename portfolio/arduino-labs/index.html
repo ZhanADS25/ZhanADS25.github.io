@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arduino Lab Experiments: Simulation to Real Hardware | Baltabay Zhan</title>
-<meta name="description" content="Ten Arduino experiments, each simulated in Tinkercad first and then built on a real board: LEDs, PWM, sensors, servos and an ultrasonic scanner.">
+<meta name="description" content="Ten Arduino experiments, each simulated in Tinkercad first and then built on a real board: LEDs, PWM, sensors, servos and a two-sensor object follower.">
 <meta name="author" content="Baltabay Zhan">
 <meta property="og:title" content="Arduino Lab Experiments: Simulation to Real Hardware | Baltabay Zhan">
-<meta property="og:description" content="Ten Arduino experiments, each simulated in Tinkercad first and then built on a real board: LEDs, PWM, sensors, servos and an ultrasonic scanner.">
+<meta property="og:description" content="Ten Arduino experiments, each simulated in Tinkercad first and then built on a real board: LEDs, PWM, sensors, servos and a two-sensor object follower.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#E6EBEA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F4F7F6' stroke='%231A2326' stroke-width='5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%231A2326'%3EBZ%3C/text%3E%3C/svg%3E">
@@ -38,14 +38,26 @@
 <main id="main">
 <p class="crumbs"><a href="../../portfolio/">Portfolio</a> / Arduino experiments: Tinkercad and real circuits</p>
 <h1>Arduino Lab Experiments: Simulation to Real Hardware</h1>
-<p class="lead">Ten Arduino experiments, each simulated in Tinkercad first and then built on a real board: LEDs, PWM, sensors, servos and an ultrasonic scanner.</p>
+<p class="lead">Ten Arduino experiments, each simulated in Tinkercad first and then built on a real board: LEDs, PWM, sensors, servos and a two-sensor object follower.</p>
 <div class="tblock" aria-label="Project details">
   <div><small>Field</small>Hardware</div><div><small>Year</small>2026</div>
   <div><small>Team</small>Team of three</div><div><small>Status</small>Completed</div></div>
 <figure class="hero-img"><img src="../../images/arduino/exp4-ultrasonic.jpg" alt="Experiment 4: HC-SR04 distance sensor with LED indication, on real hardware."><figcaption>Experiment 4: HC-SR04 distance sensor with LED indication, on real hardware.</figcaption></figure>
 <section><h2 class="sec">Overview</h2><p>Lab work for the course Introduction to Robotics and Mechatronics. For each experiment we wrote the sketch, ran the circuit in the Tinkercad simulator, then assembled it on a real Arduino Uno and recorded the result in a combined lab report with photos of the real assembly.</p></section>
-<section><h2 class="sec">Experiments</h2><div class="tablewrap"><table class="spec"><thead><tr><th>No.</th><th>Experiment</th></tr></thead><tbody><tr><td>1–2</td><td>LED blinking; LED controlled by a button</td></tr><tr><td>3</td><td>LED brightness from an analog input, serial output</td></tr><tr><td>4</td><td>Ultrasonic distance sensor</td></tr><tr><td>5</td><td>Temperature sensor with LED indicator</td></tr><tr><td>6</td><td>Sensor calibration</td></tr><tr><td>7</td><td>LED fading with PWM</td></tr><tr><td>8</td><td>Servo controlled by a potentiometer</td></tr><tr><td>9</td><td>Servo sweep 0–180°</td></tr><tr><td>10</td><td>Two ultrasonic sensors and a servo</td></tr></tbody></table></div></section>
-<section><h2 class="sec">Gallery</h2><div class="gallery"><figure><img src="../../images/arduino/exp8-servo-pot.jpg" alt="Experiment 8: servo controlled by a potentiometer" loading="lazy"><figcaption>Experiment 8: servo controlled by a potentiometer</figcaption></figure><figure><img src="../../images/arduino/exp9-sweep.jpg" alt="Experiment 9: servo sweep" loading="lazy"><figcaption>Experiment 9: servo sweep</figcaption></figure><figure><img src="../../images/arduino/exp10-radar.jpg" alt="Experiment 10: two ultrasonic sensors and a servo" loading="lazy"><figcaption>Experiment 10: two ultrasonic sensors and a servo</figcaption></figure></div></section>
+<section><h2 class="sec">Experiments</h2><div class="tablewrap"><table class="spec"><thead><tr><th>No.</th><th>Experiment</th></tr></thead><tbody><tr><td>1–2</td><td>LED blinking; LED controlled by a button</td></tr><tr><td>3</td><td>LED brightness from an analog input, serial output</td></tr><tr><td>4</td><td>Ultrasonic distance sensor</td></tr><tr><td>5</td><td>Temperature sensor with LED indicator</td></tr><tr><td>6</td><td>Sensor calibration</td></tr><tr><td>7</td><td>LED fading with PWM</td></tr><tr><td>8</td><td>Servo controlled by a potentiometer</td></tr><tr><td>9</td><td>Servo sweep 0–180°</td></tr><tr><td>10</td><td>Two ultrasonic sensors and a servo that turns toward the closer object</td></tr></tbody></table></div></section>
+<section><h2 class="sec">Code</h2><p class="muted small">Experiment 10: the servo follows the closer object. Source on GitHub: <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/tree/main/projects/arduino-labs">all 10 sketches</a>, <a href="https://github.com/ZhanADS25/ZhanADS25.github.io/blob/main/projects/arduino-labs/10_two_ultrasonic_servo_follower.ino">10_two_ultrasonic_servo_follower.ino</a></p>
+<pre class="code"><code>void follow()
+{
+  <span class="c">// react only when an object is within the threshold (10 inches)</span>
+  if (Leftinch &lt;= threshold || Rightinch &lt;= threshold)
+  {
+    if (Leftinch + 2 &lt; Rightinch) angle = angle - 2;   <span class="c">// object closer on the left</span>
+    if (Rightinch + 2 &lt; Leftinch) angle = angle + 2;   <span class="c">// object closer on the right</span>
+  }
+  angle = constrain(angle, 0, 160);
+  myservo.write(angle);
+}</code></pre></section>
+<section><h2 class="sec">Gallery</h2><div class="gallery"><figure><img src="../../images/arduino/exp8-servo-pot.jpg" alt="Experiment 8: servo controlled by a potentiometer" loading="lazy"><figcaption>Experiment 8: servo controlled by a potentiometer</figcaption></figure><figure><img src="../../images/arduino/exp9-sweep.jpg" alt="Experiment 9: servo sweep" loading="lazy"><figcaption>Experiment 9: servo sweep</figcaption></figure><figure><img src="../../images/arduino/exp10-radar.jpg" alt="Experiment 10: two ultrasonic sensors and a servo that follows the closer object" loading="lazy"><figcaption>Experiment 10: two ultrasonic sensors and a servo that follows the closer object</figcaption></figure></div></section>
 <section><h2 class="sec">Tools</h2><ul class="tags"><li>Arduino Uno</li><li>Tinkercad</li><li>Arduino C++</li><li>Sensors</li><li>Servos</li></ul></section>
 <nav class="pager" aria-label="More projects"><a href="../../portfolio/cad-coursework/"><small>Previous</small>CAD coursework in Fusion 360: drone, reverse engineering, drawings</a><span></span></nav>
 </main>
